@@ -1,0 +1,27 @@
+{
+  "10WaqVa": {
+    "pasteContent": "{\n  \"apiUrl\": \"https://api.bitroute.com\",\n  \"version\": \"v1\",\n  \"timeout\": 5000,\n  \"retries\": 3,\n  \"headers\": {\n    \"Content-Type\": \"application/json\",\n    \"Authorization\": \"Bearer YOUR_API_KEY\"\n  },\n  \"endpoints\": {\n    \"pastes\": \"/pastes\",\n    \"users\": \"/users\",\n    \"auth\": \"/auth\"\n  }\n}",
+    "createdAt": "2026-03-23T16:45:00.000000",
+    "expirationLengthInMinutes": 60
+  },
+  "2oiw9WN": {
+    "pasteContent": "import React, { useState, useEffect } from 'react';\nimport { useTranslation } from 'react-i18next';\n\ninterface Props {\n  title: string;\n  onSubmit: (data: any) => void;\n}\n\nexport default function PasteForm({ title, onSubmit }: Props) {\n  const { t } = useTranslation();\n  const [content, setContent] = useState('');\n\n  const handleSubmit = (e: React.FormEvent) => {\n    e.preventDefault();\n    onSubmit({ content, timestamp: new Date() });\n  };\n\n  return (\n    <form onSubmit={handleSubmit}>\n      <textarea\n        value={content}\n        onChange={(e) => setContent(e.target.value)}\n        placeholder={t('form.placeholder')}\n      />\n      <button type=\"submit\">{t('form.submit')}</button>\n    </form>\n  );\n}",
+    "createdAt": "2026-03-23T16:30:00.000000",
+    "expirationLengthInMinutes": 60
+  },
+  "4KYY3dP": {
+    "pasteContent": "CREATE TABLE users (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  username VARCHAR(50) UNIQUE NOT NULL,\n  email VARCHAR(255) UNIQUE NOT NULL,\n  password_hash VARCHAR(255) NOT NULL,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n);\n\nCREATE TABLE pastes (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  user_id UUID REFERENCES users(id) ON DELETE CASCADE,\n  title VARCHAR(255),\n  content TEXT NOT NULL,\n  shortlink VARCHAR(10) UNIQUE NOT NULL,\n  visibility VARCHAR(20) DEFAULT 'public',\n  expiration_length_minutes INTEGER,\n  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n  expires_at TIMESTAMP\n);\n\nCREATE INDEX idx_pastes_shortlink ON pastes(shortlink);\nCREATE INDEX idx_pastes_user_id ON pastes(user_id);\nCREATE INDEX idx_pastes_created_at ON pastes(created_at DESC);",
+    "createdAt": "2026-03-23T15:45:00.000000",
+    "expirationLengthInMinutes": 10080
+  },
+  "68VDvPo": {
+    "pasteContent": "version: '3.8'\n\nservices:\n  backend:\n    build: ./backend\n    container_name: bitroute-backend\n    ports:\n      - \"8080:8080\"\n    environment:\n      - DATABASE_URL=postgresql://user:password@db:5432/bitroute\n      - REDIS_URL=redis://redis:6379\n    depends_on:\n      - db\n      - redis\n    networks:\n      - bitroute-network\n\n  frontend:\n    build: ./frontend\n    container_name: bitroute-frontend\n    ports:\n      - \"5174:5174\"\n    environment:\n      - VITE_API_URL=http://localhost:8080\n    networks:\n      - bitroute-network\n\n  db:\n    image: postgres:15-alpine\n    container_name: bitroute-db\n    environment:\n      - POSTGRES_USER=user\n      - POSTGRES_PASSWORD=password\n      - POSTGRES_DB=bitroute\n    volumes:\n      - postgres-data:/var/lib/postgresql/data\n    networks:\n      - bitroute-network\n\n  redis:\n    image: redis:7-alpine\n    container_name: bitroute-redis\n    networks:\n      - bitroute-network\n\nvolumes:\n  postgres-data:\n\nnetworks:\n  bitroute-network:\n    driver: bridge",
+    "createdAt": "2026-03-23T13:45:00.000000",
+    "expirationLengthInMinutes": 1440
+  },
+  "4prBMkC": {
+    "pasteContent": "server {\n    listen 80;\n    server_name bitroute.com www.bitroute.com;\n\n    # Redirect HTTP to HTTPS\n    return 301 https://$server_name$request_uri;\n}\n\nserver {\n    listen 443 ssl http2;\n    server_name bitroute.com www.bitroute.com;\n\n    ssl_certificate /etc/nginx/ssl/bitroute.crt;\n    ssl_certificate_key /etc/nginx/ssl/bitroute.key;\n    ssl_protocols TLSv1.2 TLSv1.3;\n    ssl_ciphers HIGH:!aNULL:!MD5;\n\n    # Frontend\n    location / {\n        proxy_pass http://frontend:5174;\n        proxy_http_version 1.1;\n        proxy_set_header Upgrade $http_upgrade;\n        proxy_set_header Connection 'upgrade';\n        proxy_set_header Host $host;\n        proxy_cache_bypass $http_upgrade;\n    }\n\n    # Backend API\n    location /api {\n        proxy_pass http://backend:8080;\n        proxy_set_header Host $host;\n        proxy_set_header X-Real-IP $remote_addr;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header X-Forwarded-Proto $scheme;\n    }\n\n    # Security headers\n    add_header X-Frame-Options \"SAMEORIGIN\" always;\n    add_header X-Content-Type-Options \"nosniff\" always;\n    add_header X-XSS-Protection \"1; mode=block\" always;\n\n    # Gzip compression\n    gzip on;\n    gzip_vary on;\n    gzip_types text/plain text/css application/json application/javascript text/xml application/xml;\n}",
+    "createdAt": "2026-03-23T11:45:00.000000",
+    "expirationLengthInMinutes": 43200
+  }
+}

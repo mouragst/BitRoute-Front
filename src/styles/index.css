@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+    --color-main: #02457a;
+    --color-main-hover: #001b44;
+}
+
+@font-face {
+    font-family: 'AlibabaSans';
+    src: url('https://assets-persist.lovart.ai/agent-static-assets/AlibabaSans-Regular.otf');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'AlibabaSans';
+    src: url('https://assets-persist.lovart.ai/agent-static-assets/AlibabaSans-Medium.otf');
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'AlibabaSans';
+    src: url('https://assets-persist.lovart.ai/agent-static-assets/Alibaba-PuHuiTi-Bold.otf');
+    font-weight: 700;
+    font-style: normal;
+}
+
+body {
+    font-family: 'AlibabaSans', sans-serif;
+}
+
+button {
+    cursor: pointer;
+}

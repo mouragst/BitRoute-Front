@@ -1,0 +1,130 @@
+{
+  "header": {
+    "title": "BitRoute",
+    "nav": {
+      "generate": "+ New Paste",
+      "faq": "FAQ",
+      "api": "API"
+    },
+    "auth": {
+      "login": "Login",
+      "register": "Sign Up"
+    }
+  },
+  "footer": {
+    "title": "BitRoute",
+    "description": "Project created to study architecture, inspired by Pastebin and Bit.ly",
+    "copyright": "© 2026 BitRoute. All rights reserved.",
+    "reference": {
+      "title": "Reference",
+      "pastebin": "Pastebin",
+      "bitly": "Bit.ly",
+      "github": "GitHub Docs"
+    },
+    "about": {
+      "title": "About",
+      "project": "The Project",
+      "team": "Team",
+      "contact": "Contact"
+    },
+    "social": {
+      "title": "Social",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "twitter": "Twitter"
+    }
+  },
+  "home": {
+    "editor": {
+      "title": "New Paste",
+      "subtitle": "Paste code, text or logs",
+      "placeholder": "Paste or type your content here..."
+    },
+    "form": {
+      "title": "Paste Title",
+      "titlePlaceholder": "Enter a title (optional)",
+      "expiration": "Expiration",
+      "expirationOptions": {
+        "10min": "10 Minutes",
+        "1hour": "1 Hour",
+        "1week": "1 Week",
+        "1month": "1 Month"
+      },
+      "visibility": "Visibility",
+      "visibilityOptions": {
+        "public": "Public",
+        "unlisted": "Unlisted",
+        "private": "Private"
+      },
+      "actions": {
+        "cancel": "Cancel",
+        "create": "Create New Paste"
+      }
+    },
+    "publicPastes": {
+      "title": "Public Pastes",
+      "timeAgo": {
+        "justNow": "just now",
+        "minutesAgo": "{{count}}m ago",
+        "hoursAgo": "{{count}}h ago",
+        "daysAgo": "{{count}}d ago"
+      }
+    },
+    "siteNews": {
+      "title": "Site News",
+      "lastUpdate": "Last update"
+    }
+  },
+  "content": {
+    "loading": "Loading paste...",
+    "loadingTitle": "Loading your paste...",
+    "loadingDescription": "Please wait while we fetch the requested document from our servers.",
+    "visibility": {
+      "public": "Public",
+      "unlisted": "Unlisted",
+      "private": "Private"
+    },
+    "actions": {
+      "copy": "Copy",
+      "copied": "Copied!",
+      "share": "Share",
+      "download": "Download"
+    },
+    "stats": {
+      "views": "views"
+    },
+    "timeAgo": {
+      "justNow": "just now",
+      "minutesAgo": "{{count}}m ago",
+      "hoursAgo": "{{count}}h ago",
+      "daysAgo": "{{count}}d ago"
+    },
+    "codeBlock": {
+      "title": "Paste Content",
+      "lines": "lines"
+    },
+    "info": {
+      "title": "Paste Information",
+      "author": "Author",
+      "expiration": "Expiration",
+      "posted": "Posted"
+    },
+    "expiration": {
+      "never": "Never",
+      "minutes": "{{count}} minutes",
+      "hours": "{{count}} hours",
+      "days": "{{count}} days",
+      "months": "{{count}} months"
+    },
+    "rawData": {
+      "title": "Raw Data",
+      "viewRaw": "View Raw",
+      "download": "Download"
+    }
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "description": "The page you are looking for doesn't exist or has been moved. Please check the URL or return to the homepage.",
+    "backHome": "Back to Home"
+  }
+}
